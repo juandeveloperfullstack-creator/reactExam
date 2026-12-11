@@ -8,6 +8,7 @@ export default function Cuarteles() {
     const [location, setLocation] = useState('');
     const [soldierId, setSoldierId] = useState('');
     const [editId, setEditId] = useState(null);
+    const [cargando, setCargando] = useState(false);
 
     const cargarDatos = async () => {
         const [cuartelesResponse, soldiersResponse] = await Promise.all([
@@ -31,16 +32,24 @@ export default function Cuarteles() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setCargando(true);
         const datos = { name, location, soldier_id: soldierId };
 
-        if (editId) {
-            await api.put(`/cuarteles/${editId}`, datos);
-        } else {
-            await api.post('/cuarteles', datos);
-        }
+        try {
+            if (editId) {
+                await api.put(`/cuarteles/${editId}`, datos);
+            } else {
+                await api.post('/cuarteles', datos);
+            }
 
-        limpiarFormulario();
-        cargarDatos();
+            limpiarFormulario();
+            await cargarDatos();
+        } catch (error) {
+            console.error('Error al guardar el cuartel:', error.response?.data || error);
+            alert(error.response?.data?.message || 'Error al guardar el cuartel.');
+        } finally {
+            setCargando(false);
+        }
     };
 
     const obtenerNombreSoldier = (id) => {
@@ -87,7 +96,9 @@ export default function Cuarteles() {
                         </option>
                     ))}
                 </select>
-                <button type="submit">{editId ? 'Actualizar' : 'Guardar'}</button>
+                <button type="submit" disabled={cargando}>
+                    {cargando ? 'Guardando...' : editId ? 'Actualizar' : 'Guardar'}
+                </button>
                 {editId && <button type="button" onClick={limpiarFormulario}>Cancelar</button>}
             </form>
 

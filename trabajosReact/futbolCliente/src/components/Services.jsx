@@ -8,6 +8,7 @@ export default function Services() {
     const [fecha, setFecha] = useState('');
     const [soldierId, setSoldierId] = useState('');
     const [editId, setEditId] = useState(null);
+    const [cargando, setCargando] = useState(false);
 
     const cargar = async () => {
         const [servicesResponse, soldiersResponse] = await Promise.all([
@@ -29,16 +30,24 @@ export default function Services() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setCargando(true);
         const datos = { name, fecha, soldier_id: soldierId };
 
-        if (editId) {
-            await api.put(`/services/${editId}`, datos);
-        } else {
-            await api.post('/services', datos);
-        }
+        try {
+            if (editId) {
+                await api.put(`/services/${editId}`, datos);
+            } else {
+                await api.post('/services', datos);
+            }
 
-        limpiar();
-        cargar();
+            limpiar();
+            await cargar();
+        } catch (error) {
+            console.error('Error al guardar el servicio:', error.response?.data || error);
+            alert(error.response?.data?.message || 'Error al guardar el servicio.');
+        } finally {
+            setCargando(false);
+        }
     };
 
     const obtenerNombreSoldier = (id) => {
@@ -61,7 +70,9 @@ export default function Services() {
                         </option>
                     ))}
                 </select>
-                <button type="submit">{editId ? 'Actualizar' : 'Guardar'}</button>
+                <button type="submit" disabled={cargando}>
+                    {cargando ? 'Guardando...' : editId ? 'Actualizar' : 'Guardar'}
+                </button>
                 {editId && <button type="button" onClick={limpiar}>Cancelar</button>}
             </form>
 
