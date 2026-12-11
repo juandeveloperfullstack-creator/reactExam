@@ -1,0 +1,53 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #18181b;
+  color: #f4f4f5;
+  padding: 20px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+input, select, button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #3f3f46;
+  background-color: #27272a;
+  color: #f4f4f5;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  background-color: #2563eb;
+  border-color: #2563eb;
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background-color: #27272a;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #3f3f46;
+  text-align: left;
+}
+
+th {
+  background-color: #1f1f23;
+}
